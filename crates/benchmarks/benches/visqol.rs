@@ -21,7 +21,7 @@ const SECONDS: usize = 5;
 
 /// Loads a file from the ViSQOL test data, downmixed to mono f64 and
 /// truncated to `SECONDS` seconds.
-fn load_mono(relative: &str, sample_rate: usize) -> AudioSignal {
+fn load_mono(relative: &str, sample_rate: usize) -> AudioSignal<'_> {
     let file = load_corpus_sample(relative, sample_rate, Some(SECONDS));
     AudioSignal::from_channels(&file.channels, sample_rate as u32)
 }

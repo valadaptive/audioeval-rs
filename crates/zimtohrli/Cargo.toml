@@ -10,5 +10,8 @@ repository = "https://github.com/valadaptive/audioeval-rs"
 fearless_simd.workspace = true
 libm.workspace = true
 
+[dev-dependencies]
+fearless_simd = { workspace = true, features = ["force_support_fallback"] }
+
 [lints]
 workspace = true

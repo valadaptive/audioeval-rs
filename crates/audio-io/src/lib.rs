@@ -127,13 +127,8 @@ fn read_audio_file_inner(path: &Path, rate: Option<usize>) -> Result<AudioFile> 
         return Ok(out_file);
     }
 
-    let mut resampler = rubato::Fft::<f32>::new(
-        src_rate,
-        rate,
-        1024,
-        num_channels,
-        rubato::FixedSync::Both,
-    )?;
+    let mut resampler =
+        rubato::Fft::<f32>::new(src_rate, rate, 1024, num_channels, rubato::FixedSync::Both)?;
 
     let mut scratch: Vec<Vec<f32>> = Vec::new();
     let mut pending: Vec<Vec<f32>> = vec![Vec::new(); num_channels];

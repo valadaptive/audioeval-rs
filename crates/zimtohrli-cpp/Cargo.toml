@@ -10,6 +10,7 @@ links = "zimtohrli_cpp"
 cc = "1.2.19"
 
 [dev-dependencies]
+audio-io.workspace = true
 audioeval-zimtohrli.workspace = true
 
 [lints]

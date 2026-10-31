@@ -837,17 +837,17 @@ fn nsim<A: Alignment>(
         |step_index, channel_index| b[alignment.step_b(step_index)][channel_index],
     );
 
-    // NB: This computes (value - mean) using the mean computed for the window
-    // at the same position as the value, so that each value gets a different mean
-    // subtracted.
+    // NB: The means are indexed in aligned-path coordinates, while the input
+    // values are indexed through the alignment into their source spectrograms.
+    // Each aligned value gets the mean computed for its position on the path.
     let var_a = window_mean(
         num_steps,
         num_channels,
         step_window,
         channel_window,
         |step_index, channel_index| {
-            let delta = a[alignment.step_a(step_index)][channel_index]
-                - mean_a[alignment.step_a(step_index)][channel_index];
+            let delta =
+                a[alignment.step_a(step_index)][channel_index] - mean_a[step_index][channel_index];
             delta * delta
         },
     );
@@ -857,8 +857,8 @@ fn nsim<A: Alignment>(
         step_window,
         channel_window,
         |step_index, channel_index| {
-            let delta = b[alignment.step_b(step_index)][channel_index]
-                - mean_b[alignment.step_b(step_index)][channel_index];
+            let delta =
+                b[alignment.step_b(step_index)][channel_index] - mean_b[step_index][channel_index];
             delta * delta
         },
     );
@@ -869,10 +869,10 @@ fn nsim<A: Alignment>(
         channel_window,
         #[inline(always)]
         |step_index, channel_index| {
-            let delta_a = a[alignment.step_a(step_index)][channel_index]
-                - mean_a[alignment.step_a(step_index)][channel_index];
-            let delta_b = b[alignment.step_b(step_index)][channel_index]
-                - mean_b[alignment.step_b(step_index)][channel_index];
+            let delta_a =
+                a[alignment.step_a(step_index)][channel_index] - mean_a[step_index][channel_index];
+            let delta_b =
+                b[alignment.step_b(step_index)][channel_index] - mean_b[step_index][channel_index];
             delta_a * delta_b
         },
     );

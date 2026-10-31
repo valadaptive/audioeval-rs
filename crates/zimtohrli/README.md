@@ -79,7 +79,7 @@ println!("MOS: {mos}");
 
 ### Conformance and exactness
 
-This crate matches the results of the original C++ `zimtohrli` repo (as of [this commit](https://github.com/google/zimtohrli/tree/aad0469673a4aec594d62b82e2b5f95e85b76362)) to 1e-5.
+This crate matches the results of the original C++ `zimtohrli` repo (as of [this commit](https://github.com/google/zimtohrli/tree/aad0469673a4aec594d62b82e2b5f95e85b76362)) to 1e-8.
 
 Matching the C++ original *exactly* is impossible, since the C++ code itself is nondeterministic: it is compiled with "fast math" flags, and uses libm functions which may return different results across different platforms.
 

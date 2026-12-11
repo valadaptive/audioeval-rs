@@ -1,2 +1,6 @@
 /target
 profile.json.gz
+/build
+/datasets
+/runs
+__pycache__
